@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "model": "muse-spark-open",
+  "status": "planned",
+  "roadmap": "docs/agent-toolbox-roadmap.md",
+  "rules": {
+    "no_live_calls_in_check": true,
+    "fixtures_before_real_tasks": true,
+    "experiment_budget_usd": 100,
+    "task_qualification": "base-fail-reference-pass"
+  },
+  "tracks": [
+    {
+      "id": "spark-fixture-hello-world",
+      "model": "muse-spark-open",
+      "repository": "BryanChasko/muse-spark-open",
+      "tasks": ["fixture/hello-world"],
+      "acceptance": "the open-weight endpoint completes the fixture pipeline with matching context hashes and no protected file changes",
+      "metrics": [
+        "passed",
+        "wall_s",
+        "input_tokens",
+        "output_tokens",
+        "cost_usd",
+        "context_sha256"
+      ]
+    }
+  ]
+}

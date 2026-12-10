@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$repo_root"
+
+ruff format --check .
+ruff check .
+python3 -m pytest
+python3 -c "from spark_lab import runlog; from pathlib import Path; f=runlog.check_runs(Path('runs')); print(f); raise SystemExit(1 if f else 0)"
+shellcheck bin/check .githooks/pre-push
+shfmt -d bin/check .githooks/pre-push

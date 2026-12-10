@@ -1,0 +1,25 @@
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+__pycache__/
+build/
+dist/
+*.egg-info/
+# run logs are committed as text; images, clips, and pid files stay local.
+# every text log is redacted at write time and checked by bin/check.
+runs/**
+!runs/**/
+!runs/**/*.json
+!runs/**/*.jsonl
+!runs/**/*.log
+!runs/**/*.txt
+!runs/**/*.md
+!runs/**/*.patch
+!runs/**/*.sh
+!runs/**/*.py
+!runs/**/*.kv
+!runs/**/*.env
+.scratch/
+.reviews/
+!runs/**/*.html
