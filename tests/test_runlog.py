@@ -99,3 +99,22 @@ def test_summary_all_null_costs_stay_null(tmp_path):
     row = runlog.run_summary(tmp_path)[0]
     assert row["cost_usd"] is None
     assert row["cost_per_done_task_usd"] is None
+
+
+def test_call_rows_keep_explicit_null_usage_null(tmp_path):
+    task = tmp_path / "demo" / "fixture"
+    task.mkdir(parents=True)
+    (tmp_path / "demo" / "manifest.json").write_text(json.dumps({"model": "m"}))
+    (task / "api.jsonl").write_text(
+        json.dumps(
+            {
+                "turn": 1,
+                "status": 200,
+                "usage": {"inputTokens": None, "outputTokens": None},
+            }
+        )
+        + "\n"
+    )
+    rows = runlog.call_rows(tmp_path)
+    assert rows and rows[0]["gen_ai.usage.input_tokens"] is None
+    assert rows[0]["gen_ai.usage.output_tokens"] is None

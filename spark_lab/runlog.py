@@ -138,9 +138,10 @@ def _manifest_model(run_dir: Path) -> str | None:
 
 def _usage(row: dict[str, Any], key: str) -> int | None:
     usage = row.get("usage")
-    if not isinstance(usage, dict) or key not in usage:
+    if not isinstance(usage, dict):
         return None
-    return int(usage[key])
+    value = usage.get(key)
+    return int(value) if value is not None else None
 
 
 def call_rows(root: Path) -> list[dict[str, Any]]:

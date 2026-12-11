@@ -78,12 +78,16 @@ def parse_reply(payload: dict[str, Any], seconds: float = 0.0) -> Reply:
     )
 
 
-def cost_usd(usage: dict[str, Any], *, input_rate: float, output_rate: float) -> float:
-    """Price one reply from explicit per-endpoint rates (usd per million tokens)."""
-    return (
-        usage.get("prompt_tokens", 0) / 1_000_000 * input_rate
-        + usage.get("completion_tokens", 0) / 1_000_000 * output_rate
-    )
+def cost_usd(usage: dict[str, Any], *, input_rate: float, output_rate: float) -> float | None:
+    """Price one reply from explicit per-endpoint rates (usd per million tokens).
+
+    unknown token counts price as None, never a measured-looking zero.
+    """
+    prompt = usage.get("prompt_tokens")
+    completion = usage.get("completion_tokens")
+    if prompt is None or completion is None:
+        return None
+    return prompt / 1_000_000 * input_rate + completion / 1_000_000 * output_rate
 
 
 def local_cost_usd(seconds: float, *, gpu_hourly_usd: float) -> float:

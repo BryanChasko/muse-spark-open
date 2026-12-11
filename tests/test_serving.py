@@ -116,6 +116,11 @@ def test_resolve_endpoint_defaults_to_local_v1():
     assert serving.resolve_model() == serving.DEFAULT_MODEL
 
 
+def test_cost_usd_unknown_tokens_stay_none():
+    assert serving.cost_usd({}, input_rate=0.50, output_rate=2.00) is None
+    assert serving.cost_usd({"prompt_tokens": 5}, input_rate=0.50, output_rate=2.00) is None
+
+
 def test_local_cost_usd_from_wall_time():
     assert serving.local_cost_usd(360.0, gpu_hourly_usd=1.0) == pytest.approx(0.1)
 
