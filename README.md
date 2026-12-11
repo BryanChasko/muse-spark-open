@@ -4,6 +4,15 @@ a place to learn the meta muse spark open weights the same way [ergo](https://gi
 
 status: scaffold. no measured runs yet. every number below is an estimate until a run in [runs/](runs/README.md) says otherwise.
 
+decision: this repo projects spark open, it does not run it. the
+cheapest ec2 shape that fits the nvfp4 floor costs usd 63.296 per hour
+before storage and transfer ([docs/cost-and-usage-projections.md](docs/cost-and-usage-projections.md)),
+so a live fixture track is not affordable as routine test traffic and
+no instance is running. the deliverable is the priced projection and
+the nulls around it, the same way ergo prices open weights it has not
+run. hosted partner apis stay out of scope: they would not measure
+the open weights anyway.
+
 ## start with the hosting bill, then the agent loop
 
 1. hosting paths and their bills: token, credit, and gpu-hour pricing, including idle cost.
@@ -14,15 +23,15 @@ the files in [runs/](runs/README.md) are evidence for measured figures, not the 
 
 ## the model: spark open, 816b open weights
 
-| fact    | value                                                                                                               |
-| ------- | ------------------------------------------------------------------------------------------------------------------- |
-| weights | spark open, listed on the meta open-weight-models page alongside glimmer 30b                                        |
-| params  | 816b total per the open-weights listing, active per token unmeasured here                                           |
-| input   | text in, text out for this lab; multimodal behavior lives with ember                                                |
-| serving | self-host with vllm or sglang, or hosted where offered; this repo measures both                                     |
-| license | muse model license; commercial use over usd 20m in 12 months needs a separate agreement — read the model card first |
+| fact    | value                                                                                                              |
+| ------- | ------------------------------------------------------------------------------------------------------------------ |
+| weights | spark open, listed on the meta open-weight-models page alongside glimmer 30b                                       |
+| params  | 816b total per the open-weights listing, active per token unmeasured here                                          |
+| input   | text in, text out for this lab; multimodal behavior lives with ember                                               |
+| serving | self-host (vllm or sglang) priced as projection only; hosted partner apis out of scope, no run funded              |
+| license | muse model license; commercial use over usd 20m in 12 months needs a separate agreement: read the model card first |
 
-open questions this repo will close with runs: active per token, context length that survives a long agent loop, throughput on one node, and cost per finished task.
+open questions stay open until a run is funded on purpose (none is): active per token, context length that survives a long agent loop, throughput on one node, and cost per finished task. they stay null in [docs/cost-and-usage-projections.md](docs/cost-and-usage-projections.md).
 
 ## agent jobs: small tasks finish, unsplit tasks stall
 
