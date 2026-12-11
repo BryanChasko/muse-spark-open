@@ -100,10 +100,12 @@ def metered_row(
     passed: bool | None = None,
 ) -> dict[str, Any]:
     """Build one ledger-grade row. Unknown stays None, never zero."""
-    prompt = int(reply.usage.get("prompt_tokens", 0))
-    completion = int(reply.usage.get("completion_tokens", 0))
+    raw_prompt = reply.usage.get("prompt_tokens")
+    raw_completion = reply.usage.get("completion_tokens")
+    prompt = int(raw_prompt) if raw_prompt is not None else None
+    completion = int(raw_completion) if raw_completion is not None else None
     gen_s = reply.seconds if reply.seconds > 0 else None
-    tps = completion / gen_s if gen_s and completion > 0 else None
+    tps = completion / gen_s if gen_s and completion else None
     return {
         "model": reply.model or None,
         "passed": passed,

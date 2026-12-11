@@ -265,7 +265,10 @@ def run_summary(root: Path) -> list[dict[str, Any]]:
     for run in runs:
         run_calls = [row for row in calls if row["run"] == run]
         run_tasks = [row for row in tasks if row["run"] == run]
-        cost = sum(row["estimated_cost_usd"] or 0 for row in run_calls)
+        costs = [
+            row["estimated_cost_usd"] for row in run_calls if row["estimated_cost_usd"] is not None
+        ]
+        cost = round(sum(costs), 4) if costs else None
         finished = [row for row in run_tasks if row["status"] == "done"]
         turns = [row["turns"] for row in run_tasks if row["turns"] is not None]
         out.append(
@@ -273,11 +276,13 @@ def run_summary(root: Path) -> list[dict[str, Any]]:
                 "run": run,
                 "calls_ok": sum(1 for row in run_calls if row["status"] == 200),
                 "calls_failed": sum(1 for row in run_calls if row["status"] != 200),
-                "cost_usd": round(cost, 4),
+                "cost_usd": cost,
                 "tasks": len(run_tasks) if run_tasks else None,
                 "tasks_done": len(finished) if run_tasks else None,
                 "turns_total": sum(turns) if turns else None,
-                "cost_per_done_task_usd": round(cost / len(finished), 4) if finished else None,
+                "cost_per_done_task_usd": (
+                    round(cost / len(finished), 4) if finished and cost is not None else None
+                ),
             }
         )
     return out

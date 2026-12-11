@@ -3,6 +3,7 @@
 import json
 import subprocess
 import sys
+from pathlib import Path
 
 from spark_lab import cli
 
@@ -29,7 +30,7 @@ def test_module_entry_runs_config():
         [sys.executable, "-m", "spark_lab", "config"],
         capture_output=True,
         text=True,
-        cwd="/home/bryanchasko/code/BryanChasko/muse-spark-open",
+        cwd=str(Path(__file__).resolve().parent.parent),
     )
     assert proc.returncode == 0
     assert "read_file" in proc.stdout

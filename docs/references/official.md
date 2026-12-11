@@ -75,10 +75,9 @@ and where it conflicts with the readme or another source.
   stays open until a run measures it.
 - readme lists "active per token unmeasured here": now measured by both
   sources as 42b active per token.
-- readme says "license: meta open-weights license": the precise name from
+- readme said "license: meta open-weights license": the precise name from
   both sources is the muse model license plus acceptable use policy, with
-  the usd 20m model-as-a-service trigger. readme wording needs that fix on
-  the next readme pass.
+  the usd 20m model-as-a-service trigger. readme fixed 2026-12-11.
 - readme says multimodal lives with ember for this lab: both sources confirm
   spark open itself takes image, audio, and video input. the lab still runs
   text-only fixtures first, so no fixture change follows.

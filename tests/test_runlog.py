@@ -86,3 +86,16 @@ def test_summary_keeps_calls_without_tasks(tmp_path):
     by_run = {row["run"]: row for row in runlog.run_summary(tmp_path)}
     assert by_run["lonely"]["tasks"] is None
     assert by_run["lonely"]["cost_usd"] == 0.5
+
+
+def test_summary_all_null_costs_stay_null(tmp_path):
+    task = tmp_path / "nocost" / "fixture"
+    task.mkdir(parents=True)
+    (tmp_path / "nocost" / "manifest.json").write_text(json.dumps({"model": "m"}))
+    (task / "api.jsonl").write_text(
+        json.dumps({"turn": 1, "status": 200, "estimated_cost_usd": None}) + "\n"
+    )
+    (task / "report.json").write_text(json.dumps({"id": "fixture", "status": "done", "turns": 1}))
+    row = runlog.run_summary(tmp_path)[0]
+    assert row["cost_usd"] is None
+    assert row["cost_per_done_task_usd"] is None

@@ -124,6 +124,8 @@ def test_metered_row_nulls_not_zeros():
     reply = serving.parse_reply({"model": "m", "usage": {}}, seconds=1.0)
     row = serving.metered_row(reply)
     assert row["model"] == "m"
+    assert row["input_tokens"] is None
+    assert row["output_tokens"] is None
     assert row["tokens_per_second"] is None
     assert row["startup_s"] is None
     assert row["gpu_memory_gb"] is None
