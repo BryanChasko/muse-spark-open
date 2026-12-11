@@ -100,4 +100,7 @@ and where it conflicts with the readme or another source.
   attempted 2026-12-13 with the workspace key: 401 api key expired, so
   no measured row follows yet.
 - conflicts: supersedes any earlier lab note that no hosted endpoint
-  exists; partners host the model, access needs a live partner key.
+  exists; partners host the model. hosted apis are reference only for
+  this lab: the repo analyzes self-hosted shapes (see
+  `docs/cost-and-usage-projections.md`), so no partner call is part of
+  the run plan.
