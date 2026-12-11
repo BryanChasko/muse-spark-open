@@ -121,6 +121,16 @@ def test_cost_usd_unknown_tokens_stay_none():
     assert serving.cost_usd({"prompt_tokens": 5}, input_rate=0.50, output_rate=2.00) is None
 
 
+def test_null_usage_object_stays_null_everywhere():
+    reply = serving.parse_reply({"choices": [{"message": None}], "usage": None})
+    assert reply.usage == {}
+    row = serving.Reply(text="x", usage=None, stop_reason="stop", seconds=0.0)
+    metered = serving.metered_row(row)
+    assert metered["input_tokens"] is None
+    assert metered["wall_s"] is None
+    assert serving.cost_usd(None, input_rate=1.0, output_rate=1.0) is None
+
+
 def test_local_cost_usd_from_wall_time():
     assert serving.local_cost_usd(360.0, gpu_hourly_usd=1.0) == pytest.approx(0.1)
 

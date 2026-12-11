@@ -64,14 +64,14 @@ def build_request(
 
 
 def parse_reply(payload: dict[str, Any], seconds: float = 0.0) -> Reply:
-    choice = (payload.get("choices") or [{}])[0]
-    message = choice.get("message", {})
+    choice = (payload.get("choices") or [{}])[0] or {}
+    message = choice.get("message") or {}
     content = message.get("content") or ""
     if isinstance(content, list):
         content = "\n".join(part.get("text", "") for part in content if isinstance(part, dict))
     return Reply(
         text=str(content).strip(),
-        usage=payload.get("usage", {}),
+        usage=payload.get("usage") or {},
         stop_reason=str(choice.get("finish_reason") or ""),
         seconds=seconds,
         model=str(payload.get("model", "")),
@@ -83,6 +83,7 @@ def cost_usd(usage: dict[str, Any], *, input_rate: float, output_rate: float) ->
 
     unknown token counts price as None, never a measured-looking zero.
     """
+    usage = usage or {}
     prompt = usage.get("prompt_tokens")
     completion = usage.get("completion_tokens")
     if prompt is None or completion is None:
@@ -104,8 +105,9 @@ def metered_row(
     passed: bool | None = None,
 ) -> dict[str, Any]:
     """Build one ledger-grade row. Unknown stays None, never zero."""
-    raw_prompt = reply.usage.get("prompt_tokens")
-    raw_completion = reply.usage.get("completion_tokens")
+    reply_usage = reply.usage or {}
+    raw_prompt = reply_usage.get("prompt_tokens")
+    raw_completion = reply_usage.get("completion_tokens")
     prompt = int(raw_prompt) if raw_prompt is not None else None
     completion = int(raw_completion) if raw_completion is not None else None
     gen_s = reply.seconds if reply.seconds > 0 else None
@@ -113,7 +115,7 @@ def metered_row(
     return {
         "model": reply.model or None,
         "passed": passed,
-        "wall_s": round(reply.seconds, 3),
+        "wall_s": round(reply.seconds, 3) if reply.seconds > 0 else None,
         "startup_s": None,
         "input_tokens": prompt,
         "output_tokens": completion,

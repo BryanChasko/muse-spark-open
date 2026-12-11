@@ -154,3 +154,28 @@ def test_normalize_usage_keeps_unknown_tokens_null():
     budget = Budget(10)
     budget.add({"inputTokens": None, "outputTokens": None})
     assert budget.total_tokens == 0
+
+
+def test_unknown_usage_never_crashes_and_fleet_total_stays_null(tmp_path):
+    reply = type("Reply", (), {"usage": None})()
+    assert fleet.normalize_usage(reply) == {"inputTokens": None, "outputTokens": None}
+    budget = Budget(10)
+    budget.add(None)
+    assert budget.total() is None
+    empty_reply = type(
+        "Reply",
+        (),
+        {"text": "ok", "stop_reason": "stop", "seconds": 0.1, "usage": {}},
+    )()
+    report = fleet.run_fleet(
+        [{"id": "u1", "prompt": "hi"}],
+        out_dir=tmp_path / "out",
+        workers=1,
+        model="m",
+        max_tokens=64,
+        max_total_tokens=10_000,
+        invoke=lambda prompt, model, max_tokens: empty_reply,
+        sleep=lambda s: None,
+    )
+    assert report["ok"] is True
+    assert report["tokens_used"] is None

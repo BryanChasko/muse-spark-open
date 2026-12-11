@@ -372,7 +372,7 @@ def run_agent(
             raise RuntimeError(f"{task_id}: no reply after {attempts} attempts: {last_error}")
         budget.add(reply.usage)
         for key in usage:
-            value = reply.usage.get(key)
+            value = (reply.usage or {}).get(key)
             if value is not None:
                 usage[key] = int(value) if usage[key] is None else usage[key] + int(value)
         fleet.append_jsonl(

@@ -39,7 +39,12 @@ class Budget:
     def __init__(self, max_total_tokens: int):
         self.max_total_tokens = max_total_tokens
         self.total_tokens = 0
+        self._known = False
         self._lock = threading.Lock()
+
+    def total(self) -> int | None:
+        """tokens spent, or None when no reply reported any usage"""
+        return self.total_tokens if self._known else None
 
     def check(self) -> None:
         if self.max_total_tokens <= 0:
@@ -50,12 +55,14 @@ class Budget:
                     f"token budget reached: {self.total_tokens}/{self.max_total_tokens}"
                 )
 
-    def add(self, usage: dict[str, Any]) -> None:
+    def add(self, usage: dict[str, Any] | None) -> None:
+        usage = usage or {}
         with self._lock:
             for key in ("inputTokens", "outputTokens"):
                 value = usage.get(key)
                 if value is not None:
                     self.total_tokens += int(value)
+                    self._known = True
 
 
 def load_tasks(path: Path) -> list[dict[str, str]]:
@@ -108,8 +115,9 @@ def normalize_usage(reply: serving.Reply) -> dict[str, Any]:
 
     missing counts stay None: unknown is null, never zero.
     """
-    raw_in = reply.usage.get("prompt_tokens")
-    raw_out = reply.usage.get("completion_tokens")
+    usage = reply.usage or {}
+    raw_in = usage.get("prompt_tokens")
+    raw_out = usage.get("completion_tokens")
     return {
         "inputTokens": int(raw_in) if raw_in is not None else None,
         "outputTokens": int(raw_out) if raw_out is not None else None,
@@ -262,7 +270,7 @@ def run_fleet(
             except Exception as exc:
                 failures.append(f"{task_id}: {exc}")
     report = audit(tasks, out_dir)
-    report["tokens_used"] = budget.total_tokens
+    report["tokens_used"] = budget.total()
     report["failures"] = failures
     if failures:
         report["ok"] = False
