@@ -24,4 +24,4 @@
 - owed: first fixture run, first hosted vs self-hosted cost row, references filled from the meta open-weight-models page and the spark model card.
 - live: none. no runs yet, no costs published.
 
-- pr blocked 2026-12-11: branch pushed, `gh pr create` denied (must be a collaborator). needs a collaborator to open the pr.
+- pr open 2026-12-11 as #1; the earlier collaborator denial was session-local to the populate worker. license row now names the muse model license with the usd-20m trigger.
