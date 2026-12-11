@@ -84,3 +84,20 @@ and where it conflicts with the readme or another source.
 - vram floor: meta docs say "roughly 2 tb for bf16", the card says "at
   least 700 gb nvfp4, 2 tb bf16". consistent; both are floors, not measured
   rows. no measured numbers exist yet.
+
+## dev.meta.ai model page and canonical repo, read 2026-12-13
+
+- urls: https://dev.meta.ai/models/muse-spark-open and
+  https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B
+- summary: the model page lists deployment partners (aws sagemaker
+  jumpstart, baseten, fireworks, google cloud model garden, groq,
+  hugging face, modal, nebius, openrouter, together, azure) beside the
+  download link. the canonical hugging face repo is the bf16
+  `Muse-Spark-Open-816B-A42B` (65 safetensors shards); the
+  `-NVFP4` repo above is the quantized variant card.
+- facts: both repos gated manual, no hugging face inference provider
+  mapping at read time. openrouter model id `meta/muse-spark-open`.
+  attempted 2026-12-13 with the workspace key: 401 api key expired, so
+  no measured row follows yet.
+- conflicts: supersedes any earlier lab note that no hosted endpoint
+  exists; partners host the model, access needs a live partner key.
