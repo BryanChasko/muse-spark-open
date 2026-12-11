@@ -1,3 +1,5 @@
+import pytest
+
 from spark_lab import serving
 
 
@@ -112,3 +114,18 @@ def test_invoke_raises_retryable_after_budget():
 def test_resolve_endpoint_defaults_to_local_v1():
     assert serving.resolve_endpoint() == serving.DEFAULT_ENDPOINT
     assert serving.resolve_model() == serving.DEFAULT_MODEL
+
+
+def test_local_cost_usd_from_wall_time():
+    assert serving.local_cost_usd(360.0, gpu_hourly_usd=1.0) == pytest.approx(0.1)
+
+
+def test_metered_row_nulls_not_zeros():
+    reply = serving.parse_reply({"model": "m", "usage": {}}, seconds=1.0)
+    row = serving.metered_row(reply)
+    assert row["model"] == "m"
+    assert row["tokens_per_second"] is None
+    assert row["startup_s"] is None
+    assert row["gpu_memory_gb"] is None
+    assert row["cost_usd"] is None
+    assert row["context_sha256"] is None

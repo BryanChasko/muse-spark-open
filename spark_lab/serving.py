@@ -37,6 +37,7 @@ class Reply:
     usage: dict[str, Any]
     stop_reason: str
     seconds: float
+    model: str = ""
 
 
 def resolve_endpoint() -> str:
@@ -73,6 +74,7 @@ def parse_reply(payload: dict[str, Any], seconds: float = 0.0) -> Reply:
         usage=payload.get("usage", {}),
         stop_reason=str(choice.get("finish_reason") or ""),
         seconds=seconds,
+        model=str(payload.get("model", "")),
     )
 
 
@@ -82,6 +84,38 @@ def cost_usd(usage: dict[str, Any], *, input_rate: float, output_rate: float) ->
         usage.get("prompt_tokens", 0) / 1_000_000 * input_rate
         + usage.get("completion_tokens", 0) / 1_000_000 * output_rate
     )
+
+
+def local_cost_usd(seconds: float, *, gpu_hourly_usd: float) -> float:
+    """Imputed self-host cost from wall time and a caller-supplied GPU hour rate."""
+    return max(0.0, seconds) / 3600 * gpu_hourly_usd
+
+
+def metered_row(
+    reply: Reply,
+    *,
+    gpu_memory_gb: float | None = None,
+    cost_usd_value: float | None = None,
+    context_sha256: str | None = None,
+    passed: bool | None = None,
+) -> dict[str, Any]:
+    """Build one ledger-grade row. Unknown stays None, never zero."""
+    prompt = int(reply.usage.get("prompt_tokens", 0))
+    completion = int(reply.usage.get("completion_tokens", 0))
+    gen_s = reply.seconds if reply.seconds > 0 else None
+    tps = completion / gen_s if gen_s and completion > 0 else None
+    return {
+        "model": reply.model or None,
+        "passed": passed,
+        "wall_s": round(reply.seconds, 3),
+        "startup_s": None,
+        "input_tokens": prompt,
+        "output_tokens": completion,
+        "tokens_per_second": tps,
+        "gpu_memory_gb": gpu_memory_gb,
+        "cost_usd": cost_usd_value,
+        "context_sha256": context_sha256,
+    }
 
 
 def retryable_status(status: int | None) -> bool:
