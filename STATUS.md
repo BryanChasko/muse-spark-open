@@ -25,3 +25,4 @@
 - live: none. no runs yet, no costs published.
 
 - pr open 2026-12-11 as #1; the earlier collaborator denial was session-local to the populate worker. license row now names the muse model license with the usd-20m trigger.
+- 2026-12-11 harness increment WI-6/WI-7: runlog upgraded to redact, secrets, profanity, ledger, summary, and scrub; cli gained offline config, ledger, summary, and check; run ledger built at zero rows; bin/check runs the runlog gate; 18 tests pass.
