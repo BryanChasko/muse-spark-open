@@ -1,0 +1,6 @@
+{
+  "exact": "fixture-ok",
+  "strip": true,
+  "lowercase": true,
+  "base_must_fail": true
+}

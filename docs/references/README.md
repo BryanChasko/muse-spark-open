@@ -4,6 +4,7 @@ an archive of published sources on meta muse spark open, read before each run. e
 
 - [official sources](official.md): meta model cards, open-weight-models page, api docs.
 - [community writing, part 1](builder-center-1.md): 4 community briefs and guides.
+- [community writing, part 2](builder-center-2.md): 3 community index pages and briefs.
 - builder center posts: community writing, not meta documentation. when a post and a meta page disagree, the meta page wins.
 
 to add a source: append an entry in the same format, then update the findings below if it changes one.
@@ -26,3 +27,7 @@ read 2026-12-11 and 2026-12-12, from [official sources](official.md) and
   89.2, jobbench 61.8. quoted as published until runs/ measures otherwise.
 - launch runtimes agree across sources: sglang, vllm, tensorrt-llm,
   transformers, llama.cpp, mlx, unsloth.
+- third-party scores (lm arena 1,522.1 and neighbors) are index figures,
+  not lab rows. the two-mac-studio desk claim is press-reported against
+  the 700 gb floor; both stay labeled until a run settles it. one
+  version exists as of december 3, 2026, with no successor announced.

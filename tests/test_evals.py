@@ -20,6 +20,21 @@ def load_tasks():
     return json.loads(path.read_text())
 
 
+EVALS_DIR = Path(__file__).resolve().parent.parent / "evals"
+
+
+def test_fixture_tasks_resolve_to_files():
+    doc = load_tasks()
+    for track in doc["tracks"]:
+        for task in track["tasks"]:
+            prompt = EVALS_DIR / task / "prompt.md"
+            reference = EVALS_DIR / task / "reference.json"
+            assert prompt.exists(), task
+            assert prompt.read_text().strip(), task
+            ref = json.loads(reference.read_text())
+            assert ref.get("exact"), task
+
+
 def test_tasks_json_has_version_rules_and_tracks():
     doc = load_tasks()
     assert doc["version"] == 1
