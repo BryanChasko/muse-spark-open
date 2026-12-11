@@ -13,6 +13,7 @@
     {
       "id": "spark-fixture-hello-world",
       "model": "muse-spark-open",
+      "seed": 20261211,
       "repository": "BryanChasko/muse-spark-open",
       "tasks": ["fixture/hello-world"],
       "acceptance": "the open-weight endpoint completes the fixture pipeline with matching context hashes and no protected file changes",

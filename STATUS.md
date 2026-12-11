@@ -1,5 +1,23 @@
 # status
 
+## 2026-12-11 populate spark
+
+- added `spark_lab/serving.py`: openai-compatible chat-completions client
+  (build request, parse reply, per-endpoint cost math, transient-only
+  retries), stdlib only, runner-injected so tests stay offline.
+- added `tests/test_serving.py`: parse, cost, retry-then-recover,
+  no-retry-on-401, budget-exhausted, endpoint defaults. no network calls.
+- set fixture seed 20261211 in `evals/tasks.json`.
+- filled `docs/references/official.md` from meta docs and the hugging face
+  model card (816b/42b, 1,048,576 context, bf16 1.65 tb, nvfp4 537 gb,
+  temp 1.0, muse model license with usd 20m trigger) with conflicts
+  reconciled; updated `docs/references/README.md` findings.
+- added `docs/fleet-field-notes.md`, status planned, null-until-measured.
+- first fixture run recorded as planned, blocked: no reachable endpoint
+  (no `SPARK_ENDPOINT` set, default `http://127.0.0.1:8000/v1` refused).
+- owed: reachable endpoint, first fixture run, first hosted-vs-selfhost
+  cost row, readme license-wording fix.
+
 ## 2026-12-10 scaffold
 
 - created from [ergo](https://github.com/BryanChasko/ergo) shape: README decision-first, `spark_lab` harness, `evals/tasks.json` fixture tracks, `tests/`, `bin/check`, `docs/references/`, `runs/` ledger.
