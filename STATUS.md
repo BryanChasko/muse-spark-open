@@ -29,3 +29,4 @@
 - 2026-12-11 fleet and context WI-4/WI-5: fleet runner with budget, resume, truncation gate, audit, and parallel sweep; context staging with excerpt hashes, escape and git guards, and reading-order prompt; bin/check green, 26 tests pass.
 - 2026-12-11 agent loop WI-3: turn loop with one JSON tool call per turn, root-bound worktree tools, max-tokens escalation to 32768, prose nudge, verifier-gated finish, ledger-shaped transcript and report rows; bin/check green, 31 tests pass.
 - 2026-12-11 evals WI-8: three tracks (fixture, self-host-vs-hosted smoke, paired reference) plus run-once and execute-gated rules; schema test guards version, rules, and per-track acceptance and metrics; bin/check green, 32 tests pass.
+- 2026-12-12 docs WI-10/WI-11: builder-center-1 with 4 community sources, findings reconciled (scores quoted as published, runtimes agree), projections scenario-only with nulls, stale license note corrected; bin/check green.

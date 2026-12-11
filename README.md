@@ -36,15 +36,16 @@ one round is a turn. a job ends when the model calls `finish`, or blocks at its 
 
 ## what is here
 
-| path                        | what it is                                                                      |
-| --------------------------- | ------------------------------------------------------------------------------- |
-| `spark_lab/`                | python harness: fixed tool allowlist, worktree loop, verifier-gated finish      |
-| `evals/tasks.json`          | fixture tracks with base-fail and reference-pass qualification                  |
-| `tests/`                    | offline checks; no live model calls in `bin/check`                              |
-| `docs/references/`          | one file per source, with findings and conflicts                                |
-| `docs/fleet-field-notes.md` | metered rows from runs                                                          |
-| `runs/`                     | ledger `calls.jsonl` and `tasks.jsonl`, redact at write, null never zero        |
-| `bin/check`                 | ruff format check plus ruff check plus pytest plus runlog check plus shellcheck |
+| path                                 | what it is                                                                      |
+| ------------------------------------ | ------------------------------------------------------------------------------- |
+| `spark_lab/`                         | python harness: fixed tool allowlist, worktree loop, verifier-gated finish      |
+| `evals/tasks.json`                   | fixture tracks with base-fail and reference-pass qualification                  |
+| `tests/`                             | offline checks; no live model calls in `bin/check`                              |
+| `docs/references/`                   | one file per source, with findings and conflicts                                |
+| `docs/fleet-field-notes.md`          | metered rows from runs                                                          |
+| `docs/cost-and-usage-projections.md` | scenario-only costs until runs measure                                          |
+| `runs/`                              | ledger `calls.jsonl` and `tasks.jsonl`, redact at write, null never zero        |
+| `bin/check`                          | ruff format check plus ruff check plus pytest plus runlog check plus shellcheck |
 
 ## rules
 
