@@ -14,13 +14,13 @@ the files in [runs/](runs/README.md) are evidence for measured figures, not the 
 
 ## the model: spark open, 816b open weights
 
-| fact    | value                                                                           |
-| ------- | ------------------------------------------------------------------------------- |
-| weights | spark open, listed on the meta open-weight-models page alongside glimmer 30b    |
-| params  | 816b total per the open-weights listing, active per token unmeasured here       |
-| input   | text in, text out for this lab; multimodal behavior lives with ember            |
-| serving | self-host with vllm or sglang, or hosted where offered; this repo measures both |
-| license | meta open-weights license; read the model card before commercial use            |
+| fact    | value                                                                                                               |
+| ------- | ------------------------------------------------------------------------------------------------------------------- |
+| weights | spark open, listed on the meta open-weight-models page alongside glimmer 30b                                        |
+| params  | 816b total per the open-weights listing, active per token unmeasured here                                           |
+| input   | text in, text out for this lab; multimodal behavior lives with ember                                                |
+| serving | self-host with vllm or sglang, or hosted where offered; this repo measures both                                     |
+| license | muse model license; commercial use over usd 20m in 12 months needs a separate agreement — read the model card first |
 
 open questions this repo will close with runs: active per token, context length that survives a long agent loop, throughput on one node, and cost per finished task.
 
