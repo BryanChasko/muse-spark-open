@@ -52,8 +52,10 @@ class Budget:
 
     def add(self, usage: dict[str, Any]) -> None:
         with self._lock:
-            self.total_tokens += int(usage.get("inputTokens", 0))
-            self.total_tokens += int(usage.get("outputTokens", 0))
+            for key in ("inputTokens", "outputTokens"):
+                value = usage.get(key)
+                if value is not None:
+                    self.total_tokens += int(value)
 
 
 def load_tasks(path: Path) -> list[dict[str, str]]:
@@ -102,10 +104,15 @@ def default_invoke(prompt: str, *, model: str, max_tokens: int) -> serving.Reply
 
 
 def normalize_usage(reply: serving.Reply) -> dict[str, Any]:
-    """serving usage (prompt_tokens/completion_tokens) into ledger vocabulary."""
+    """serving usage (prompt_tokens/completion_tokens) into ledger vocabulary.
+
+    missing counts stay None: unknown is null, never zero.
+    """
+    raw_in = reply.usage.get("prompt_tokens")
+    raw_out = reply.usage.get("completion_tokens")
     return {
-        "inputTokens": int(reply.usage.get("prompt_tokens", 0)),
-        "outputTokens": int(reply.usage.get("completion_tokens", 0)),
+        "inputTokens": int(raw_in) if raw_in is not None else None,
+        "outputTokens": int(raw_out) if raw_out is not None else None,
     }
 
 

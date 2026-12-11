@@ -146,3 +146,11 @@ def test_run_fleet_audits_and_reports_failures(tmp_path):
         sleep=lambda s: None,
     )
     assert failing["ok"] is False and failing["failures"]
+
+
+def test_normalize_usage_keeps_unknown_tokens_null():
+    reply = type("Reply", (), {"usage": {}})()
+    assert fleet.normalize_usage(reply) == {"inputTokens": None, "outputTokens": None}
+    budget = Budget(10)
+    budget.add({"inputTokens": None, "outputTokens": None})
+    assert budget.total_tokens == 0

@@ -337,7 +337,7 @@ def run_agent(
     task_out.mkdir(parents=True, exist_ok=True)
     tools = WorkTools(root=workdir, verifier=verifier)
     messages: list[dict[str, Any]] = [{"role": "user", "content": agent_prompt(task)}]
-    usage = {"inputTokens": 0, "outputTokens": 0}
+    usage: dict[str, Any] = {"inputTokens": None, "outputTokens": None}
     calls = 0
     blocked_reason: str | None = None
     report: dict[str, Any] = {"id": task_id, "status": "progress"}
@@ -372,7 +372,9 @@ def run_agent(
             raise RuntimeError(f"{task_id}: no reply after {attempts} attempts: {last_error}")
         budget.add(reply.usage)
         for key in usage:
-            usage[key] += int(reply.usage.get(key, 0))
+            value = reply.usage.get(key)
+            if value is not None:
+                usage[key] = int(value) if usage[key] is None else usage[key] + int(value)
         fleet.append_jsonl(
             task_out / "api.jsonl",
             {

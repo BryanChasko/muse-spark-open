@@ -126,3 +126,19 @@ def test_tools_write_edit_and_guard_paths(tmp_path):
     assert err
     out, err = tools.execute("nope", {})
     assert err
+
+
+def test_report_usage_stays_null_when_turns_report_none(tmp_path):
+    turns = [Turn(text='{"tool": "finish", "input": {}}', usage={})]
+    report = agent.run_agent(
+        {"id": "t9", "prompt": "x"},
+        out_dir=tmp_path / "out",
+        workdir=tmp_path,
+        model="m",
+        max_tokens=64,
+        budget=Budget(10_000),
+        converse=scripted(turns),
+        max_turns=2,
+    )
+    assert report["status"] == "done"
+    assert report["usage"] == {"inputTokens": None, "outputTokens": None}
